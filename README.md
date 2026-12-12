@@ -1,99 +1,80 @@
 # PDF Table Parser
 
-A Python-based tool for detecting and extracting tables from PDF documents and exporting them to Excel (`.xlsx`).
+A Google Colab-based Python tool for detecting and extracting tables from PDF documents and exporting them to editable Excel (`.xlsx`) files.
 
-The project is designed to work in **Google Colab** and uses **PaddleOCR / PP-Structure** to process PDF pages. It supports Russian, English, and combined Russian-English processing modes, and can process multi-page PDFs containing one or more tables.
+The project is designed to simplify working with research papers, reports, and other PDF documents that contain tables. It supports Russian and English documents, including mixed-language content.
 
 ## Screenshots
 
-### 1. Starting the application
+### 1. Application startup
 
-The notebook prompts the user to select the document language and upload a PDF file.
+The first screenshot shows the program starting in Google Colab and prompting the user to select the document language and upload a PDF file.
 
-![Application start and PDF upload](assets/interface1.png)
+![Application startup](assets/interface1.png)
 
-### 2. Extracted tables
+### 2. Extracted tables preview
 
-After processing, the application displays the detected tables and provides a preview of the extracted data.
+After processing, the program displays the extracted table data so the user can review the recognition results.
 
-![Extracted tables and table preview](assets/interface2.png)
+![Extracted table preview](assets/interface2.png)
 
 ### 3. Processing summary and download
 
-At the end of processing, the application displays summary statistics and prepares the generated Excel files for download as a ZIP archive.
+At the end of processing, the notebook displays summary statistics and provides the generated results as a ZIP archive for download.
 
-![Processing statistics and download](assets/interface3.png)
+![Statistics and download](assets/interface3.png)
 
 ### 4. Project file structure
 
-The screenshot shows the folders and files used to organize the application and its generated results.
+The screenshot below shows the project's directory structure, including screenshots, sample PDF documents, the Colab notebook, and configuration files.
 
 ![Project file structure](assets/interface4.png)
 
+### 5. Excel output
+
+The exported spreadsheet can be opened and edited in Excel or other compatible spreadsheet applications.
+
+![Excel results](assets/results.png)
+
 ## Features
 
-- **PDF table extraction** — detects and extracts tables from PDF pages.
-- **Language selection** — supports Russian, English, and combined Russian-English processing modes.
-- **Multi-page processing** — processes PDF documents page by page.
-- **Multiple tables** — supports exporting detected tables into separate Excel files.
-- **Table preview** — reads the generated Excel files and displays their contents in the notebook.
-- **Processing statistics** — reports the processing results, including the number of processed pages and exported tables.
-- **ZIP export** — packages the generated Excel files into a ZIP archive for convenient download.
-- **Google Colab interface** — uses notebook prompts and file upload/download features without requiring a separate web application.
+- PDF document upload through the Google Colab interface.
+- Language selection: Russian, English, or Russian and English.
+- Table detection and extraction with PaddleOCR / PP-StructureV3.
+- Processing of multi-page PDF documents.
+- Export of extracted tables to separate Excel (`.xlsx`) files.
+- Preview of extracted tables in the notebook.
+- Processing statistics, including the number of processed pages and exported tables.
+- Packaging of generated Excel files into a ZIP archive for download.
 
 ## Technologies
 
 - Python
 - Google Colab
 - PaddleOCR
-- PP-Structure
+- PP-StructureV3
 - Pandas
 - OpenPyXL
-- ZIP file handling (`zipfile`)
+- ZIP / `zipfile`
 
 ## How to use
 
 1. Open the notebook in Google Colab.
-2. Run the notebook cells in order.
-3. Select the document language when prompted.
-4. Upload a PDF file.
-5. Wait for the document pages to be processed.
-6. Review the detected tables and their previews.
-7. Check the processing statistics.
-8. Download the ZIP archive containing the exported Excel files.
+2. Run the notebook cells from top to bottom.
+3. Select the document language when prompted:
+   - `1` — Russian
+   - `2` — English
+   - `3` — Russian and English
+4. Upload a PDF document.
+5. Wait for the document to be processed.
+6. Review the extracted tables and processing statistics.
+7. Download the ZIP archive containing the Excel files.
 
-### Open in Google Colab
+## Output structure
 
-Add your notebook's GitHub URL to the badge below:
+The program creates an output directory for the processed PDF. Extracted tables are saved as separate `.xlsx` files. The generated files are then packaged into a ZIP archive.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/PDF-Table-Parser/blob/main/PDF_Table_Parser.ipynb)
-
-Replace `YOUR_USERNAME` with your GitHub username. Adjust the repository or notebook path if your names are different.
-
-## Repository structure
-
-```text
-PDF-Table-Parser/
-├── PDF_Table_Parser.ipynb
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── assets/
-│   ├── interface1.png
-│   ├── interface2.png
-│   ├── interface3.png
-│   └── interface4.png
-└── examples/
-    └── sample.pdf
-```
-
-The `assets/` directory contains screenshots used in this README. The `examples/` directory can contain small sample PDFs for testing.
-
-## Output
-
-The application exports detected tables as Excel workbooks (`.xlsx`). The generated files are organized in an output directory and can also be downloaded together as a ZIP archive.
-
-Example output structure:
+Example:
 
 ```text
 output/
@@ -103,22 +84,56 @@ output/
     └── document_name_results.zip
 ```
 
-Actual filenames may vary depending on the PDF and the export implementation.
+The exact filenames depend on the input document and the export implementation.
 
 ## Limitations
 
-- Extraction quality depends on the PDF's resolution, text clarity, layout, and table complexity.
-- Scanned or low-quality documents may produce recognition errors.
-- Complex merged cells, unusual layouts, and tables split across pages may require manual correction.
-- Always review the exported Excel files before using the extracted data.
+- Recognition quality depends on the PDF quality, scan resolution, text clarity, and table layout.
+- Complex tables with merged cells, unusual formatting, or multi-level headers may require manual correction.
+- OCR can make mistakes, especially with low-resolution scans or unclear characters.
+- Extracted Excel files should be reviewed before being used in reports or further analysis.
+
+## Project structure
+
+```text
+PDF-Table-Parser/
+├── assets/
+│   ├── interface1.png
+│   ├── interface2.png
+│   ├── interface3.png
+│   ├── interface4.png
+│   └── results.png
+├── examples/
+│   ├── sample_en.pdf
+│   ├── sample_ru.pdf
+│   └── sample_ru_en.pdf
+├── PDF_Table_Parser.ipynb
+├── README.md
+├── .gitignore
+└── requirements.txt
+```
+
+## Running in Google Colab
+
+The project is intended to run in Google Colab. Open the notebook and execute its cells in order.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](PASTE_YOUR_COLAB_NOTEBOOK_LINK_HERE)
+
+Replace the placeholder above with the shareable link to your notebook.
 
 ## Future improvements
 
-- Improve recognition of complex and mixed-language tables.
-- Add more robust handling of merged cells and multi-page tables.
-- Expand validation and automated testing with different PDF layouts.
-- Improve export formatting and table reconstruction.
+- Improve recognition of complex table layouts.
+- Add more robust handling of tables spanning multiple pages.
+- Add options for customizing Excel output.
+- Expand testing with different PDF formats and scan qualities.
 
-## License
+---
 
-Add a license file and specify the license here if you intend to distribute the project under an open-source license.
+## Author
+
+Created by [J. D. Lawrance](https://github.com/jd-lawrance).
+
+## Note
+
+This project was developed for educational and portfolio purposes. Table detection and OCR accuracy depend on the quality and structure of the input PDF. Please review the exported Excel files and manually correct any recognition errors before using the data.
