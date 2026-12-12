@@ -117,7 +117,7 @@ PDF-Table-Parser/
 
 The project is intended to run in Google Colab. Open the notebook and execute its cells in order.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](PASTE_YOUR_COLAB_NOTEBOOK_LINK_HERE)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/16SCRLxZkPgVZyjuNDuHOtP_RP5wr3oaj?usp=sharing)
 
 Replace the placeholder above with the shareable link to your notebook.
 
