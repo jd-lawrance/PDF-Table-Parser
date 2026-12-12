@@ -1,0 +1,9 @@
+# Core dependencies for PDF Table Parser
+# Google Colab already provides the notebook runtime and google.colab.files.
+
+paddleocr>=3.0.0
+paddlepaddle>=3.0.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+pypdf>=5.0.0
+lxml>=5.0.0

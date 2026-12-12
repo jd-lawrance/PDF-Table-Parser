@@ -1,0 +1,25 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment variables and local secrets
+.env
+.env.*
+
+# Jupyter / Google Colab temporary files
+.ipynb_checkpoints/
+*.ipynb~
+
+# Runtime input and generated output
+/input/
+/output/
+*.xlsx
+*.zip
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
